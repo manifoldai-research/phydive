@@ -70,6 +70,22 @@ h1{font-size:clamp(118px,10.15vw,158px);letter-spacing:-.048em;line-height:.96;f
 .kicker{margin-bottom:18px}
 .kicker span{width:37px;height:1px;background:#ab83b8}
 .lead{font-size:18px;line-height:1.6;max-width:850px;margin-top:11px;text-wrap:pretty}
+#results{position:relative}
+.visitors{width:232px;max-width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 6px 24px #4321610b,0 2px 5px #43216105}
+#visitor-title{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:580;letter-spacing:-.02em;color:#492258}
+#visitor-title svg{color:var(--purple)}
+#visitor-title .out{margin-left:auto}
+.visitor-tally{display:grid;place-items:center;min-height:58px;border-top:1px solid #eee8f3;margin-top:10px;padding-top:9px;font-size:13px}
+.visitor-tally img{height:auto;max-width:100%}
+.report-link,.visitor-note a{color:var(--purple);text-underline-offset:3px;text-decoration:underline}
+.visitor-note{font-size:12px;color:var(--muted);margin-top:13px}
+@media(min-width:761px){
+  #results>h2,#results>.lead{max-width:min(850px,calc(100% - 264px))}
+  .visitors{position:absolute;top:-16px;right:0}
+}
+@media(max-width:760px){
+  .visitors{margin:28px auto 0}
+}
 .results-layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(310px,1fr);gap:5%;align-items:center;margin:42px 0 30px}
 .graph{min-width:0}
 .frontier{width:100%;display:block;overflow:visible}

@@ -71,4 +71,20 @@
     row.addEventListener('pointerenter',() => paths.forEach(p => p.classList.toggle('faded',p.dataset.line !== row.dataset.key)));
     row.addEventListener('pointerleave',() => paths.forEach(p => p.classList.remove('faded')));
   }
+
+  // Only count real page loads at the published project URL, never tab changes or previews.
+  const published = location.origin === 'https://manifoldai-research.github.io'
+    && /^\/phydive\/(?:index\.html)?$/.test(location.pathname);
+  if (published && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+    const slot = document.querySelector('.visitor-tally');
+    const counter = document.querySelector('#region-counter').content.firstElementChild.cloneNode(true);
+    const image = counter.querySelector('img');
+    const fallback = slot.firstElementChild;
+    function updateCounter() {
+      if (image.naturalWidth <= 1 || image.naturalHeight <= 1) slot.replaceChildren(fallback);
+    }
+    image.addEventListener('error', updateCounter, {once:true});
+    image.addEventListener('load', updateCounter, {once:true});
+    slot.replaceChildren(counter);
+  }
 })();

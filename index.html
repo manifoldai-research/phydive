@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
@@ -153,6 +153,19 @@
       <p>Skydive recorded 0% success at 0.93 seconds, 4.2% at one second and 72.5% at 2.89 seconds. Its median submission time was 1.22 seconds. The deadline measures time to submit the action. Physical execution can take longer.</p>
       <p>The curves reproduce the project’s published figure. The table lists its labeled endpoints.</p>
     </details>
+    <aside class="visitors" aria-labelledby="visitor-title">
+      <a id="visitor-title" href="https://info.flagcounter.com/A3U3" target="_blank" rel="noopener noreferrer" aria-label="Visitors by region, open the full report in a new tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.7 6.2Q12 9 19.3 6.2M4.7 17.8Q12 15 19.3 17.8"/></svg>
+        Visitors by region
+        <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <div class="visitor-tally">
+        <a class="report-link" href="https://info.flagcounter.com/A3U3" target="_blank" rel="noopener noreferrer">View visitor report</a>
+      </div>
+      <template id="region-counter">
+        <a href="https://info.flagcounter.com/A3U3"><img src="https://s05.flagcounter.com/count2/A3U3/bg_FFFFFF/txt_522E65/border_FFFFFF/columns_2/maxflags_6/viewers_3/labels_1/pageviews_1/flags_1/percent_0/" alt="Flag Counter" border="0"></a>
+      </template>
+    </aside>
   </section>
   <section class="method-band" id="method">
     <div class="wrap section">
@@ -233,6 +246,7 @@
       <a href="#overview">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
     </div>
     <div class="footer-end"><p>Manifold AI continues to improve PhyCoder’s full-duplex capabilities and on-device inference.</p><a href="https://github.com/manifoldai-research/phydive#credits">Credits</a></div>
+    <p class="visitor-note">Flag Counter uses your IP address to estimate your country or region and count repeat visits once per 24 hours. <a href="https://flagcounter.com/privacy.html" rel="noreferrer">Privacy policy</a></p>
   </div>
 </footer>
 </body>

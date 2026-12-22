@@ -14,7 +14,13 @@ This repository contains the English project website. The benchmark curves are v
 
 ## Local preview
 
-Serve the repository root with any static server, for example `python -m http.server 8000`. Open [localhost:8000](http://localhost:8000/). GitHub Pages serves the root of the main branch. All assets are local and the site requires no build step.
+Serve the repository root with any static server, for example `python -m http.server 8000`. Open [localhost:8000](http://localhost:8000/). GitHub Pages serves the root of the main branch. The site requires no build step.
+
+## Visitor statistics
+
+The [public report](https://info.flagcounter.com/A3U3) is specific to PhyDive. The production page loads one Flag Counter image per page load. The widget shows the top six countries or regions, page views and the number of flags collected. See [how visits are counted](https://flagcounter.com/faq.html) and the provider’s [privacy policy](https://flagcounter.com/privacy.html).
+
+Local previews, switching tabs and playing videos do not create counter requests. The site skips the counter image for Do Not Track and Global Privacy Control signals. Browsers that block the image may see fewer visits reflected in the report.
 
 ## Credits
 
