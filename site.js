@@ -72,7 +72,45 @@
     row.addEventListener('pointerleave',() => paths.forEach(p => p.classList.remove('faded')));
   }
 
-  // Only count real page loads at the published project URL, never tab changes or previews.
+  // A proxy can truncate the counter image even when a visit was counted.
+  // Fetch an aggregate snapshot instead of requesting the counting URL again.
+  async function showRegionSummary(slot, fallback) {
+    slot.replaceChildren(fallback);
+    try {
+      const response = await fetch('https://raw.githubusercontent.com/manifoldai-research/phydive/codex/visitor-summary/regions.json', {
+        credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(7500)
+      });
+      if (!response.ok) return;
+      const {asOf, regions, top} = await response.json();
+      if (!Number.isInteger(regions) || regions < 1 || regions > 500 ||
+          !Array.isArray(top) || top.length !== Math.min(regions, 6) ||
+          !/^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(asOf)) return;
+      const list = document.createElement('dl');
+      list.className = 'region-list';
+      const names = new Intl.DisplayNames(['en'], {type:'region'});
+      const numbers = new Intl.NumberFormat('en', {notation:'compact', maximumFractionDigits:1});
+      for (const [code, count] of top) {
+        if (!/^[A-Z]{2}$/.test(code) || !Number.isSafeInteger(count) || count < 1) return;
+        const name = document.createElement('dt');
+        const value = document.createElement('dd');
+        name.title = names.of(code);
+        name.textContent = top.length > 3 ? code : name.title;
+        value.textContent = numbers.format(count);
+        value.title = count.toLocaleString('en');
+        list.append(name, value);
+      }
+      if (top.length > 3) list.classList.add('compact');
+      const time = document.createElement('time');
+      time.dateTime = asOf;
+      time.textContent = 'As of ' + asOf.slice(0, 16).replace('T',' ') + ' UTC';
+      fallback.textContent = 'Flag Counter report';
+      slot.replaceChildren(list, time, fallback);
+    } catch {
+      // The public report link remains usable without the cached figures.
+    }
+  }
+
+  // Count only published page loads, never tab changes or previews.
   const published = location.origin === 'https://manifoldai-research.github.io'
     && /^\/phydive\/(?:index\.html)?$/.test(location.pathname);
   if (published && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
@@ -81,7 +119,7 @@
     const image = counter.querySelector('img');
     const fallback = slot.firstElementChild;
     function updateCounter() {
-      if (image.naturalWidth <= 1 || image.naturalHeight <= 1) slot.replaceChildren(fallback);
+      if (image.naturalWidth <= 1 || image.naturalHeight <= 1) showRegionSummary(slot, fallback);
     }
     image.addEventListener('error', updateCounter, {once:true});
     image.addEventListener('load', updateCounter, {once:true});

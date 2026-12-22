@@ -77,6 +77,13 @@ h1{font-size:clamp(118px,10.15vw,158px);letter-spacing:-.048em;line-height:.96;f
 #visitor-title .out{margin-left:auto}
 .visitor-tally{display:grid;place-items:center;min-height:58px;border-top:1px solid #eee8f3;margin-top:10px;padding-top:9px;font-size:13px}
 .visitor-tally img{height:auto;max-width:100%}
+.region-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;width:100%;margin:0;line-height:1.35}
+.region-list.compact{grid-template-columns:1fr 1.3fr 1fr 1.3fr}
+.region-list dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--copy)}
+.region-list dd{margin:0;text-align:right;font-weight:600;color:var(--purple);font-variant-numeric:tabular-nums}
+.region-list.compact dt:nth-of-type(even){padding-left:7px;border-left:1px solid var(--line)}
+.visitor-tally time{font-size:11px;color:var(--muted);margin:8px auto 2px 0}
+.visitor-tally time+.report-link{justify-self:start;font-size:12px}
 .report-link,.visitor-note a{color:var(--purple);text-underline-offset:3px;text-decoration:underline}
 .visitor-note{font-size:12px;color:var(--muted);margin-top:13px}
 @media(min-width:761px){

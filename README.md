@@ -20,7 +20,9 @@ Serve the repository root with any static server, for example `python -m http.se
 
 The [public report](https://info.flagcounter.com/A3U3) is specific to PhyDive. The production page loads one Flag Counter image per page load. The widget shows the top six countries or regions, page views and the number of flags collected. See [how visits are counted](https://flagcounter.com/faq.html) and the provider’s [privacy policy](https://flagcounter.com/privacy.html).
 
-Local previews, switching tabs and playing videos do not create counter requests. The site skips the counter image for Do Not Track and Global Privacy Control signals. Browsers that block the image may see fewer visits reflected in the report.
+Local previews, switching tabs and playing videos do not create counter requests. The site skips the counter image for Do Not Track and Global Privacy Control signals. Visits that never reach the counter will be missing from the report.
+
+If the counter image fails, the panel requests a dated copy of the public country totals from the `codex/visitor-summary` branch. An hourly GitHub Actions job checks the public report and publishes changed totals. It never loads the counting image. The time below the list identifies the snapshot. The report link remains available if both sources fail.
 
 ## Credits
 

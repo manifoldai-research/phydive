@@ -1,0 +1,45 @@
+name: Refresh public region summary
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency: visitor-summary
+permissions:
+  contents: write
+
+jobs:
+  aggregate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Read the public report without loading a counter image
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 20 --retry 2 https://s05.flagcounter.com/countries/A3U3/ |
+            python3 .github/scripts/regions.py > "$RUNNER_TEMP/regions.json"
+      - name: Publish changes to the data branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          api="repos/$GITHUB_REPOSITORY/contents/regions.json"
+          gh api "$api?ref=codex%2Fvisitor-summary" > existing.json
+          jq -r '.content' existing.json | base64 --decode > last.json
+          if diff -q <(jq -S 'del(.asOf)' last.json) <(jq -S 'del(.asOf)' regions.json); then
+            echo "Region totals unchanged."
+            exit 0
+          fi
+          gh api --method PUT "$api" --silent \
+            -f branch='codex/visitor-summary' \
+            -f message='Refresh public visitor totals' \
+            -f sha="$(jq -r .sha existing.json)" \
+            -f content="$(base64 -w0 regions.json)"
