@@ -1,0 +1,24 @@
+# PhyDive
+
+[**Project website**](https://manifoldai-research.github.io/phydive/)
+
+PhyDive is a full-duplex embodied interaction system from Manifold AI and Tsinghua University. It lets a robot use new observations and instructions to revise actions in progress.
+
+- [Results and evaluation](https://manifoldai-research.github.io/phydive/#results)
+- [Training and inference](https://manifoldai-research.github.io/phydive/#method)
+- [Moving xylophone](https://manifoldai-research.github.io/phydive/#xylophone)
+- [Real-world tracking](https://manifoldai-research.github.io/phydive/#tracking)
+- [Real-world task switching](https://manifoldai-research.github.io/phydive/#switching)
+
+This repository contains the English project website. The benchmark curves are visual reproductions of the project figure. Use the labeled values for comparisons. The GB200 curve is an estimate.
+
+## Local preview
+
+Serve the repository root with any static server, for example `python -m http.server 8000`. Open [localhost:8000](http://localhost:8000/). GitHub Pages serves the root of the main branch. All assets are local and the site requires no build step.
+
+## Credits
+
+- Project figures and demonstration footage by the PhyDive team. The real-robot comparison clips use English overlays. The task-switching clip marks the accelerated portion of the baseline.
+- The hero illustration was rendered from the [Franka Emika Panda model in MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda) with a custom pose, materials and lighting. See the [Apache 2.0 license](assets/panda-license.txt).
+- [Newsreader](assets/newsreader-license.txt) and [Inter](assets/inter-license.txt) are distributed under the SIL Open Font License.
+- Institutional marks are from the [PhyCoder project](https://github.com/manifoldai-research/phycoder/tree/main/assets) and belong to their respective owners.

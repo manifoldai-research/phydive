@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhyDive · Full-Duplex Embodied Interaction</title>
+  <meta name="description" content="PhyDive lets robots follow moving objects, revise actions in progress and respond to new instructions. A joint project by Manifold AI and Tsinghua University.">
+  <meta name="theme-color" content="#faf8ff">
+  <meta property="og:title" content="PhyDive · Full-Duplex Embodied Interaction">
+  <meta property="og:description" content="How can a robot change its plan while it moves? Explore the results, system and real robot demonstrations.">
+  <meta property="og:image" content="https://manifoldai-research.github.io/phydive/assets/preview.png">
+  <meta property="og:url" content="https://manifoldai-research.github.io/phydive/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://manifoldai-research.github.io/phydive/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path d="M5 3.9a.9.9 0 0 1 1.4-.8l10.2 6.1a.93.93 0 0 1 0 1.6L6.4 16.9a.9.9 0 0 1-1.4-.8Z" fill="currentColor"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="#overview" class="wordmark" aria-label="PhyDive home"><img src="assets/mark.svg" width="30" height="30" alt="">PhyDive</a>
+    <nav aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#results">Results</a>
+      <a href="#method">Method</a>
+      <a href="#demos">Demos</a>
+    </nav>
+    <a class="repo" href="https://github.com/manifoldai-research/phydive" aria-label="Project website on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.69-.95-2.69-.95-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.52-1.04 2.19-.82 2.19-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.49v2.19c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
+      <span>GitHub</span><svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+  </div>
+</header>
+<main>
+  <section id="overview" class="hero">
+    <div class="wrap stage">
+      <div class="intro">
+        <div class="institutions">
+          <span><span class="manifold"><img src="assets/manifold-ai.webp" alt="" width="148" height="128"></span>Manifold AI</span>
+          <span class="times" aria-label="and">×</span>
+          <span><img src="assets/tsinghua.webp" width="28" height="28" alt="">Tsinghua University</span>
+        </div>
+        <h1>PhyDive</h1>
+        <p class="subtitle">Full-Duplex Embodied Interaction</p>
+        <p class="dek">PhyDive lets robots track moving targets, correct their reach and follow new instructions while an action is still in progress.</p>
+        <div class="actions">
+          <a class="cta primary" href="#demos"><svg aria-hidden="true"><use href="#play"/></svg>Watch demos</a>
+          <a class="cta secondary" href="#results">Explore results<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <div class="floor"></div>
+        <div class="shadow"></div>
+        <svg class="aura" viewBox="0 0 680 496" fill="none">
+          <defs>
+            <linearGradient id="arc" x1="0" x2="1" y1=".3" y2=".6"><stop stop-color="#a078db" stop-opacity="0"/><stop offset=".44" stop-color="#8e4dd2" stop-opacity=".62"/><stop offset="1" stop-color="#b58be9" stop-opacity=".05"/></linearGradient>
+            <radialGradient id="halo"><stop stop-color="#a068eb" stop-opacity=".24"/><stop offset="1" stop-color="#c5a3ff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="385" cy="252" rx="335" ry="260" fill="url(#halo)"/>
+          <g stroke="url(#arc)" stroke-width=".9">
+            <path d="M-74 344Q146 357 290 202T764 25" />
+            <path d="M-74 352Q146 355 303 207T764 41" opacity=".5"/>
+            <path d="M-74 361Q146 353 316 213T764 58" opacity=".44"/>
+            <path d="M-74 371Q146 351 329 220T764 75" opacity=".3"/>
+          </g>
+          <g stroke="#9261bd" stroke-width="1" opacity=".38">
+            <path d="M157 123h14m-7-7v14M598 179h14m-7-7v14M348 334h14m-7-7v14M280 49h12m-6-6v12"/>
+          </g>
+          <ellipse cx="190" cy="436" rx="82" ry="25" fill="url(#halo)"/>
+          <g transform="translate(190 432) scale(1 .295)" stroke="#8647ac">
+            <circle r="46" fill="#9b66cc" fill-opacity=".12" stroke-width="2"/>
+            <circle r="63" opacity=".56" stroke-width="1.6"/><circle r="78" opacity=".3" stroke-dasharray="3 4"/>
+          </g>
+          <path stroke="#a15ecd" stroke-dasharray="3 4" d="M190 372V431"/>
+          <circle cx="190" cy="432" r="3.4" fill="#8316b3"/>
+        </svg>
+        <img class="arm" src="assets/arm.png" alt="" width="1600" height="1168" fetchpriority="high">
+        <svg class="guides" viewBox="0 0 680 496" fill="none">
+          <path d="M167 319h-13v13m0 34v13h13m46 0h13v-13m0-34v-13h-13" stroke="#8025b4" stroke-width="1.7"/>
+          <path d="M-15 397C49 448 92 345 149 350" stroke="#9561bd" stroke-dasharray="4 5" stroke-width="1.5"/>
+          <g fill="#9453c6" stroke="white" stroke-width="1.5"><circle cx="25" cy="411" r="3.5"/><circle cx="83" cy="380" r="4.5"/><circle cx="127" cy="352" r="5"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="results">
+    <div class="kicker">01 <span></span> Results</div>
+    <h2>The Pareto frontier</h2>
+    <p class="lead">How does task success change as robots get less time to submit a revised action?</p>
+    <div class="results-layout">
+      <figure class="graph">
+        <svg xmlns="http://www.w3.org/2000/svg" class="frontier" viewBox="0 0 800 398" fill="none" role="img" aria-labelledby="plot-title plot-desc">
+<title id="plot-title">Success rate versus action submission deadline</title>
+<desc id="plot-desc">Success rates rise as the deadline is relaxed. Faster results are on the right. PhyDive on two RTX 4090 GPUs reaches 82.1 percent by 1.13 seconds. A dashed curve shows a GB200 projection. Exact reported endpoints appear in the comparison table.</desc>
+<defs>
+<linearGradient id="fill-astra" x2="0" y2="1"><stop stop-color="#267784" stop-opacity=".138"/><stop offset="1" stop-color="#267784" stop-opacity=".018"/></linearGradient>
+<linearGradient id="fill-sky" x2="0" y2="1"><stop stop-color="#bf681e" stop-opacity=".138"/><stop offset="1" stop-color="#bf681e" stop-opacity=".018"/></linearGradient>
+<linearGradient id="fill-phy" x2="0" y2="1"><stop stop-color="#741e99" stop-opacity=".138"/><stop offset="1" stop-color="#741e99" stop-opacity=".018"/></linearGradient>
+<linearGradient id="fill-est" x2="0" y2="1"><stop stop-color="#9344b4" stop-opacity=".138"/><stop offset="1" stop-color="#9344b4" stop-opacity=".018"/></linearGradient>
+</defs><g class="axis">
+<path d="M64 326.0H778" stroke="#ded9e6"/><text x="52" y="331.0" text-anchor="end">0%</text>
+<path d="M64 271.4H778" stroke="#ded9e6"/><text x="52" y="276.4" text-anchor="end">20%</text>
+<path d="M64 216.8H778" stroke="#ded9e6"/><text x="52" y="221.8" text-anchor="end">40%</text>
+<path d="M64 162.2H778" stroke="#ded9e6"/><text x="52" y="167.2" text-anchor="end">60%</text>
+<path d="M64 107.6H778" stroke="#ded9e6"/><text x="52" y="112.6" text-anchor="end">80%</text>
+<path d="M64 53.0H778" stroke="#ded9e6"/><text x="52" y="58.0" text-anchor="end">100%</text>
+<path d="M83.0 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="83.0" y="351">6</text>
+<path d="M179.1 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="179.1" y="351">4</text>
+<path d="M247.3 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="247.3" y="351">3</text>
+<path d="M343.5 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="343.5" y="351">2</text>
+<path d="M411.7 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="411.7" y="351">1.5</text>
+<path d="M507.8 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="507.8" y="351">1</text>
+<path d="M592.4 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="592.4" y="351">0.7</text>
+<path d="M672.2 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="672.2" y="351">0.5</text>
+<path d="M756.8 53V326" stroke="#eeeaf1"/><text text-anchor="middle" x="756.8" y="351">0.35</text>
+<text x="64" y="23" class="axis-title">Task success rate</text>
+<text x="421" y="386" text-anchor="middle" class="axis-title">Action submission deadline (s)</text>
+<text text-anchor="end" x="743" y="386" class="axis-title">Faster</text><path d="M752 381h25m-6 -5 6 5-6 5" stroke="currentColor" stroke-width="1.7"/></g>
+<g class="curve" data-line="astra" color="#267784"><path d="M112.8,103.0 112.8,108.8 179.7,108.8 180.7,109.8 180.9,113.6 183.2,115.4 183.5,119.4 187.0,121.3 189.2,125.0 194.5,126.9 194.5,128.4 201.9,128.6 202.3,130.0 209.8,130.2 209.8,131.9 213.0,133.8 213.5,143.2 218.6,145.0 218.8,149.0 223.8,150.9 223.8,152.3 229.1,152.5 229.6,154.0 234.9,154.2 236.1,163.6 238.9,165.7 238.9,167.1 242.5,169.0 242.9,175.1 245.8,176.9 245.9,180.9 250.6,182.8 251.0,189.9 256.7,191.7 256.8,195.7 261.0,200.9 261.5,210.5 263.5,212.4 263.5,216.1 265.3,218.0 265.3,219.7 268.3,221.6 269.8,224.9 269.8,228.6 272.9,230.5 272.9,234.5 275.8,241.2 279.1,243.0 279.1,247.0 281.2,254.5 281.5,264.1 286.3,266.0 287.0,273.3 289.1,275.1 289.5,284.5 293.5,286.4 293.6,290.4 298.3,292.2 298.3,293.7 300.8,295.6 300.8,299.3 307.6,299.5 308.0,301.0 314.8,301.2 316.3,310.8 319.1,312.7 319.1,316.4 324.5,316.6 325.0,318.1 330.5,318.3 331.6,326.0 V326 H112.8 Z" fill="url(#fill-astra)"/><path d="M112.8,103.0 112.8,108.8 179.7,108.8 180.7,109.8 180.9,113.6 183.2,115.4 183.5,119.4 187.0,121.3 189.2,125.0 194.5,126.9 194.5,128.4 201.9,128.6 202.3,130.0 209.8,130.2 209.8,131.9 213.0,133.8 213.5,143.2 218.6,145.0 218.8,149.0 223.8,150.9 223.8,152.3 229.1,152.5 229.6,154.0 234.9,154.2 236.1,163.6 238.9,165.7 238.9,167.1 242.5,169.0 242.9,175.1 245.8,176.9 245.9,180.9 250.6,182.8 251.0,189.9 256.7,191.7 256.8,195.7 261.0,200.9 261.5,210.5 263.5,212.4 263.5,216.1 265.3,218.0 265.3,219.7 268.3,221.6 269.8,224.9 269.8,228.6 272.9,230.5 272.9,234.5 275.8,241.2 279.1,243.0 279.1,247.0 281.2,254.5 281.5,264.1 286.3,266.0 287.0,273.3 289.1,275.1 289.5,284.5 293.5,286.4 293.6,290.4 298.3,292.2 298.3,293.7 300.8,295.6 300.8,299.3 307.6,299.5 308.0,301.0 314.8,301.2 316.3,310.8 319.1,312.7 319.1,316.4 324.5,316.6 325.0,318.1 330.5,318.3 331.6,326.0" stroke="currentColor" stroke-width="2.35"  stroke-linecap="round" stroke-linejoin="round"/><circle cx="112.8" cy="103.0" r="6.5" fill="white" stroke="currentColor" stroke-width="3"/><text class="plot-value" x="112.8" y="88.0" text-anchor="middle" fill="currentColor">81.7%</text></g>
+<g class="curve" data-line="sky" color="#bf681e"><path d="M256.2,128.1 256.2,132.7 297.4,132.7 298.7,133.8 298.7,135.2 328.9,135.5 329.2,136.9 359.5,137.1 359.5,138.6 373.7,138.8 374.3,140.2 388.6,140.5 388.7,144.4 398.5,144.6 399.1,146.1 408.8,146.3 408.8,147.8 412.0,149.6 412.0,151.3 416.5,151.5 416.9,153.0 421.2,153.2 421.2,155.7 425.2,157.6 426.1,164.8 432.0,166.7 432.3,169.4 437.5,174.9 437.5,178.6 440.7,180.5 442.2,195.7 445.0,197.6 445.2,203.6 448.0,205.5 448.0,208.2 452.9,210.1 452.9,213.8 457.6,215.7 459.2,219.3 459.2,223.0 460.9,224.9 460.9,228.6 464.9,230.5 465.0,233.2 467.1,235.1 468.6,238.6 469.7,261.8 471.1,265.8 474.3,290.4 476.9,292.2 477.6,298.3 482.1,298.5 482.5,299.9 487.1,300.1 487.1,301.6 494.5,301.8 495.0,303.3 499.6,303.5 499.6,305.2 502.2,307.0 502.2,310.8 503.5,314.1 510.4,314.3 510.8,315.8 517.9,316.0 517.9,320.0 522.4,320.2 524.5,326.0 V326 H256.2 Z" fill="url(#fill-sky)"/><path d="M256.2,128.1 256.2,132.7 297.4,132.7 298.7,133.8 298.7,135.2 328.9,135.5 329.2,136.9 359.5,137.1 359.5,138.6 373.7,138.8 374.3,140.2 388.6,140.5 388.7,144.4 398.5,144.6 399.1,146.1 408.8,146.3 408.8,147.8 412.0,149.6 412.0,151.3 416.5,151.5 416.9,153.0 421.2,153.2 421.2,155.7 425.2,157.6 426.1,164.8 432.0,166.7 432.3,169.4 437.5,174.9 437.5,178.6 440.7,180.5 442.2,195.7 445.0,197.6 445.2,203.6 448.0,205.5 448.0,208.2 452.9,210.1 452.9,213.8 457.6,215.7 459.2,219.3 459.2,223.0 460.9,224.9 460.9,228.6 464.9,230.5 465.0,233.2 467.1,235.1 468.6,238.6 469.7,261.8 471.1,265.8 474.3,290.4 476.9,292.2 477.6,298.3 482.1,298.5 482.5,299.9 487.1,300.1 487.1,301.6 494.5,301.8 495.0,303.3 499.6,303.5 499.6,305.2 502.2,307.0 502.2,310.8 503.5,314.1 510.4,314.3 510.8,315.8 517.9,316.0 517.9,320.0 522.4,320.2 524.5,326.0" stroke="currentColor" stroke-width="2.35"  stroke-linecap="round" stroke-linejoin="round"/><circle cx="256.2" cy="128.1" r="6.5" fill="white" stroke="currentColor" stroke-width="3"/><text class="plot-value" x="256.2" y="113.1" text-anchor="middle" fill="currentColor">72.5%</text></g>
+<g class="curve" data-line="phy" color="#741e99"><path d="M478.8,101.9 478.9,117.7 483.4,117.9 484.2,120.2 488.7,120.4 490.4,137.7 491.9,305.8 494.4,306.2 495.2,308.3 497.4,308.5 498.2,316.2 508.6,316.4 509.3,318.5 519.6,318.7 519.6,321.8 523.0,322.0 523.9,324.1 527.3,324.3 527.3,326.0 V326 H478.8 Z" fill="url(#fill-phy)"/><path d="M478.8,101.9 478.9,117.7 483.4,117.9 484.2,120.2 488.7,120.4 490.4,137.7 491.9,305.8 494.4,306.2 495.2,308.3 497.4,308.5 498.2,316.2 508.6,316.4 509.3,318.5 519.6,318.7 519.6,321.8 523.0,322.0 523.9,324.1 527.3,324.3 527.3,326.0" stroke="currentColor" stroke-width="3.4"  stroke-linecap="round" stroke-linejoin="round"/><circle cx="478.8" cy="101.9" r="6.5" fill="white" stroke="currentColor" stroke-width="3"/><text class="plot-value" x="478.8" y="86.9" text-anchor="middle" fill="currentColor">82.1%</text></g>
+<g class="curve" data-line="est" color="#9344b4"><path d="M702.5,101.9 702.5,119.0 703.5,120.4 704.1,129.6 706.8,131.5 707.8,138.2 708.6,167.1 709.5,169.6 711.2,306.2 712.7,308.1 712.7,310.6 714.6,311.6 714.6,316.4 720.8,316.6 722.0,318.1 728.2,318.3 728.2,322.2 732.3,323.1 733.1,326.0 V326 H702.5 Z" fill="url(#fill-est)"/><path d="M702.5,101.9 702.5,119.0 703.5,120.4 704.1,129.6 706.8,131.5 707.8,138.2 708.6,167.1 709.5,169.6 711.2,306.2 712.7,308.1 712.7,310.6 714.6,311.6 714.6,316.4 720.8,316.6 722.0,318.1 728.2,318.3 728.2,322.2 732.3,323.1 733.1,326.0" stroke="currentColor" stroke-width="2.35" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="702.5" cy="101.9" r="6.5" fill="white" stroke="currentColor" stroke-width="3"/><text class="plot-value" x="702.5" y="86.9" text-anchor="middle" fill="currentColor">82.1%*</text></g>
+</svg>
+        <figcaption>Average task success across dynamic simulation tasks. The logarithmic time axis runs from longer to shorter deadlines.</figcaption>
+      </figure>
+      <div class="comparison">
+        <div class="headline-stat"><strong>82.1%</strong> <span>by</span> <strong>1.13 s</strong></div>
+        <p>PhyDive submitted every response in 0.92–1.13 seconds on two RTX 4090 GPUs. Success required completing the task after the instruction changed.</p>
+        <table aria-label="Reported results and projected performance">
+          <thead><tr><th scope="col">System</th><th scope="col">Deadline</th><th scope="col">Success</th></tr></thead>
+          <tbody>
+            <tr data-key="phy"><th scope="row"><i></i>PhyDive <small>2 × RTX 4090</small></th><td>1.13 s</td><td>82.1%</td></tr>
+            <tr data-key="sky"><th scope="row"><i></i>Skydive</th><td>2.89 s</td><td>72.5%</td></tr>
+            <tr data-key="astra"><th scope="row"><i></i>GPT-6.3 Astra</th><td>5.29 s</td><td>81.7%</td></tr>
+            <tr data-key="est"><th scope="row"><i></i>PhyDive* <small>1 × GB200</small></th><td>0.44 s</td><td>82.1%</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">* The dashed curve projects performance on one GB200. All solid curves show measured results.</p>
+      </div>
+    </div>
+    <details>
+      <summary>How to read the benchmark</summary>
+      <p>The evaluation combines dynamic tasks from several simulation benchmarks. A new instruction arrives while the arm is moving. A trial counts as a success only if the system submits its revised action before the deadline and completes the new task.</p>
+      <p>Skydive recorded 0% success at 0.93 seconds, 4.2% at one second and 72.5% at 2.89 seconds. Its median submission time was 1.22 seconds. The deadline measures time to submit the action. Physical execution can take longer.</p>
+      <p>The curves reproduce the project’s published figure. The table lists its labeled endpoints.</p>
+    </details>
+  </section>
+  <section class="method-band" id="method">
+    <div class="wrap section">
+      <div class="kicker">02 <span></span> Method</div>
+      <h2>Changing course mid-motion</h2>
+      <p class="lead">A can tips over as the gripper approaches. The task stays the same, but the grasp must change. PhyDive trains PhyCoder 1.1 to make that decision and keeps the arm aligned between decisions.</p>
+      <div class="steps switcher">
+        <a href="#training">Model training</a><a href="#runtime">Real-time inference</a>
+      </div>
+      <article id="training" class="method-panel">
+        <div class="method-copy">
+          <h3>Learning when to change the plan</h3>
+          <p><b>Align interruptions.</b> We collect a large set of trajectories with interruptions and task switches. At each instruction change, we align camera frames, commands, execution feedback and actions. Multi-turn supervised fine-tuning teaches PhyCoder to distinguish completed actions from plans it can still revise.</p>
+          <p><b>Train in simulation.</b> In a Real2Sim environment with noisy observations and task switches, SPARK samples parallel trajectories from the same initial state. Task outcome and interaction count determine how much weight each trajectory receives.</p>
+          <p><b>Shorten routine decisions.</b> TAD reweights reasoning and action tokens separately by their share of the batch. This keeps long reasoning sequences from diluting the action signal. We train for shorter routine corrections while preserving reasoning capacity for replanning.</p>
+        </div>
+        <figure class="schematic">
+          <a href="assets/training.svg" target="_blank" rel="noopener" aria-label="Open full-size training diagram"><img src="assets/training.svg" width="700" height="520" loading="lazy" alt="A red-to-blue-to-green task switch is aligned with past actions. Supervised training initializes grouped SPARK rollouts. TAD weights the two token types separately."></a>
+        </figure>
+      </article>
+      <article id="runtime" class="method-panel">
+        <div class="method-copy">
+          <h3>Correcting between decisions</h3>
+          <p><b>Run inference asynchronously.</b> Prefix caching reuses computation. Chunked prefill and asynchronous scheduling let fresh observations enter the system while decoding continues.</p>
+          <p><b>Verify tokens in parallel.</b> DFlash2 proposes several tokens for the main model to check at once. In matched replays, median single-stream decoding throughput was <strong>2.39×</strong> that of standard decoding.</p>
+          <p><b>Keep the target current.</b> A correction module on the robot compensates for motion since the source frame and updates the target with each new frame. On a command change, PhyDive pauses motion, resets tracking and discards late results from the previous instruction. Execution resumes after the new target is verified.</p>
+        </div>
+        <figure class="schematic">
+          <a href="assets/runtime.svg" target="_blank" rel="noopener" aria-label="Open full-size runtime diagram"><img src="assets/runtime.svg" width="700" height="520" loading="lazy" alt="Camera frames feed a correction module while PhyCoder processes observations. A command change pauses the arm, invalidates late outputs and triggers verification before motion resumes."></a>
+        </figure>
+      </article>
+    </div>
+  </section>
+  <section class="wrap section" id="demos">
+    <div class="kicker">03 <span></span> Demonstrations</div>
+    <h2>PhyDive in motion</h2>
+    <p class="lead">Watch a moving xylophone in simulation and two zero-shot tests on a Franka robot.</p>
+    <div class="clips switcher">
+      <a href="#xylophone">Moving xylophone</a><a href="#tracking">Target tracking</a><a href="#switching">Task switching</a>
+    </div>
+    <article class="demo" id="xylophone">
+      <div class="player"><video controls playsinline preload="none" width="1536" height="864" poster="media/music.webp" src="media/music.mp4" aria-label="An eight-note sequence in simulation, serial on the left and PhyDive on the right"><track default kind="captions" srclang="en" label="English" src="media/music.vtt"></video></div>
+      <div class="demo-copy"><span class="context">Simulation</span>
+        <h3>Eight notes on a moving target</h3>
+        <p>Play all eight keys from left to right. Pause, then resume. The xylophone keeps moving throughout the pause.</p>
+        <p>The serial controller missed the first key. PhyDive resumed on the correct key and finished the sequence. Scoring counts consecutive notes from the first key.</p>
+        <div class="score"><span>Serial <b>0 / 8</b></span><span>PhyDive <b>8 / 8</b></span></div>
+        <a class="file" href="media/music.mp4" download>Download video <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="demo" id="tracking">
+      <div class="player"><video controls playsinline preload="none" width="1536" height="922" poster="media/track.webp" src="media/track.mp4" aria-label="Tracking a moving red block with PhyDive on the left and π0.5 on the right"></video></div>
+      <div class="demo-copy"><span class="context">Real robot · Franka</span>
+        <h3>When the red block reverses</h3>
+        <p>The instruction stays the same throughout the trial. Keep the gripper above the red block as a person slides it across the table.</p>
+        <p>Watch the direction changes. PhyDive turns with the block, while π0.5 sometimes continues toward its previous position.</p>
+        <p class="fine">Left · PhyDive &nbsp; / &nbsp; Right · π0.5<br>Both clips play at real speed.</p>
+        <a class="file" href="media/track.mp4" download>Download video <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="demo" id="switching">
+      <div class="player"><video controls playsinline preload="none" width="1536" height="922" poster="media/switch.webp" src="media/switch.mp4" aria-label="Two changes of instruction from red to blue to green with PhyDive on the left and π0.5 on the right"></video></div>
+      <div class="demo-copy"><span class="context">Real robot · Franka</span>
+        <h3>Red, then blue, then green</h3>
+        <p>As the gripper reaches for red, the user switches to blue. On the next descent, the user changes the target again.</p>
+        <p>PhyDive lifted the green block in 12.5 seconds. In this trial, π0.5 did not lift it within 60 seconds.</p>
+        <p class="fine">The left panel freezes after success. The right panel switches to 4× playback where marked.</p>
+        <a class="file" href="media/switch.mp4" download>Download video <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-main">
+      <a href="#overview" class="wordmark"><img src="assets/mark.svg" width="30" height="30" alt="">PhyDive</a>
+      <span>Manifold AI &amp; Tsinghua University</span>
+      <a href="#overview">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="footer-end"><p>Manifold AI continues to improve PhyCoder’s full-duplex capabilities and on-device inference.</p><a href="https://github.com/manifoldai-research/phydive#credits">Credits</a></div>
+  </div>
+</footer>
+</body>
+</html>
